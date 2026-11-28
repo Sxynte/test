@@ -11,22 +11,14 @@ import org.objectweb.asm.ClassWriter;
 import uwu.narumi.deobfuscator.Deobfuscator;
 import uwu.narumi.deobfuscator.api.context.DeobfuscatorOptions;
 
-// obfuscator-specific chains (enable ONE per run)
-import uwu.narumi.deobfuscator.core.other.composed.ComposedSkidTransformer;
-import uwu.narumi.deobfuscator.core.other.composed.ComposedBranchlockTransformer;
-import uwu.narumi.deobfuscator.core.other.composed.ComposedZelixTransformer;
-
-// general passes
 import uwu.narumi.deobfuscator.core.other.composed.general.ComposedGeneralFlowTransformer;
 import uwu.narumi.deobfuscator.core.other.composed.general.ComposedGeneralRepairTransformer;
 import uwu.narumi.deobfuscator.core.other.composed.general.ComposedPeepholeCleanTransformer;
-
-// universal
 import uwu.narumi.deobfuscator.core.other.impl.universal.RemapperTransformer;
 
 public class Bootstrap {
 
-    // only rename obfuscated I/l/i/1 names, leave com.sun.jna / org.sqlite etc. alone
+    // benennt nur reine I/l/i/1-Namen um, lässt com.sun.jna / org.sqlite usw. in Ruhe
     private static final Predicate<String> OBF_NAME = name -> {
         String simple = name.substring(name.lastIndexOf('/') + 1);
         return simple.matches("[Iil1]+");
@@ -35,21 +27,12 @@ public class Bootstrap {
     public static void main(String[] args) {
         Deobfuscator.from(
             DeobfuscatorOptions.builder()
-                // always feed the ORIGINAL jar, not a previous output
                 .inputJar(Path.of("work", "ConfigLoader.jar"))
                 .outputJar(Path.of("work", "ConfigLoader-deob.jar"))
                 .transformers(
-                    // 1) obfuscator-specific decryption: try one per run, check the log for change counts
-                    () -> new ComposedSkidTransformer(),
-                    // () -> new ComposedBranchlockTransformer(),
-                    // () -> new ComposedZelixTransformer(),
-
-                    // 2) generic flow + repair + cleanup
                     () -> new ComposedGeneralFlowTransformer(),
                     () -> new ComposedGeneralRepairTransformer(),
                     () -> new ComposedPeepholeCleanTransformer(),
-
-                    // 3) readable names, ALWAYS last (keys use Class.getName().hashCode())
                     () -> new RemapperTransformer(OBF_NAME, OBF_NAME, OBF_NAME)
                 )
                 .continueOnError()
