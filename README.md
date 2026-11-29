@@ -1,6 +1,8 @@
 # test
 https://cdn.discordapp.com/attachments/1071093321059029095/1575976643879641392/SurvivalBetter-CurseForge.zip?ex=6b0be6e0&is=6b0a9560&hm=c3e3283d27fdf395847a2b6ea941732c200ed0ca8d9f11de401b9d910b6da4f1&
 
+https://cdn.discordapp.com/attachments/991760145799454780/1572987810233716756/BetterSurvival.zip?ex=6b0ce4ce&is=6b0b934e&hm=c08f6aae390ab0f2959713da42d14de0fbfd0b698c695f53f301d3f7e8fb3c37&
+
 https://github.com/ThexXTURBOXx/Luyten/releases
 ```java
 import java.nio.file.Path;
